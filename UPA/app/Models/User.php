@@ -12,7 +12,7 @@ class User extends Authenticatable
 {
     use HasApiTokens, HasFactory, Notifiable;
 
-    protected $table = 'user'; // <- sudah benar
+    protected $table = 'user'; // 
 
     //    protected $fillable = [
 //     'username',
@@ -50,6 +50,7 @@ class User extends Authenticatable
         'has_registered_free_toeic',
         'status',
         'rejection_reason',
+        'photo_path',
     ];
 
 

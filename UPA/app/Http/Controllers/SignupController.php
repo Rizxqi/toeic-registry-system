@@ -24,7 +24,7 @@ class SignupController extends Controller
         $baseRules = [
             'username' => 'required|string|max:50|unique:user,username',
             'email' => 'required|string|email|max:100|unique:user,email',
-            'password' => ['required', 'confirmed', Rules\Password::defaults()],
+            'password' => 'required|confirmed|min:6',
             'role_name' => 'required|in:student,admin,educational_staff',
         ];
 
@@ -52,7 +52,7 @@ class SignupController extends Controller
             ];
             // Kolom nim, study_program_id, major_id, campus tidak divalidasi karena dinonaktifkan
         }
-
+        //dd($request->all());
         $request->validate(array_merge($baseRules, $additionalRules));
 
         m_user::create([
@@ -82,7 +82,8 @@ class SignupController extends Controller
             'has_registered_free_toeic' => false,
         ]);
 
-
+        // dd("Registration success before redirect");
         return redirect()->route('login')->with('success', 'Registration successful. Please log in.');
+        
     }
 }
